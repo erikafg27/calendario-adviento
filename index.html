@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1100" />
+  <title>Calendario de Adviento · Edición especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --azul-real: #1E3A8A;
+      --azul-oscuro: #112257;
+      --azul-claro: #EFF4FF;
+      --blanco: #FFFFFF;
+      --dorado: #D4AF37;
+      --dorado-claro: #F5E5B2;
+      --texto: #0F172A;
+      --muted: #64748B;
+      --borde: #DCE5F7;
+      --sombra: 0 14px 34px rgba(17, 34, 87, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-width: 1024px;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--texto);
+      background-color: #F4F7FD;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 85%, rgba(30, 58, 138, 0.12), transparent 40%),
+        repeating-linear-gradient(45deg, rgba(30, 58, 138, 0.025) 0 12px, transparent 12px 24px);
+      padding: 36px 28px 72px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    /* ---------- LOGIN ---------- */
+
+        .login-card.login-bento {
+      max-width: 940px;
+      margin: 44px auto;
+      padding: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      border-top: none;
+      border-left: 6px solid var(--dorado);
+    }
+
+    .login-sidebar {
+      background: linear-gradient(165deg, var(--azul-oscuro) 0%, var(--azul-real) 100%);
+      color: var(--blanco);
+      padding: 38px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .avatar-ring {
+      width: 96px;
+      height: 96px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .avatar-ring:hover { transform: scale(1.04); }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: var(--azul-claro);
+    }
+
+    .welcome-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: var(--dorado-claro);
+      margin-bottom: 4px;
+    }
+
+    .login-sidebar h1 {
+      font-size: 32px;
+      line-height: 1.15;
+      color: var(--blanco);
+      margin-bottom: 20px;
+    }
+
+    .steps-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .steps-dots span {
+      width: 22px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: all 0.25s ease;
+    }
+
+    .steps-dots span.done {
+      background: var(--dorado-claro);
+      box-shadow: 0 0 10px rgba(245, 229, 178, 0.7);
+    }
+
+    .login-main {
+      padding: 34px 38px;
+      background: var(--blanco);
+    }
+
+    .login-bento .step-box {
+      background: linear-gradient(180deg, #F9FBFF, #F2F6FF);
+      border-color: var(--borde);
+    }
+
+    .login-bento .slot.filled {
+      animation: popIn 0.28s ease;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.28);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.84); }
+      70% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .keypad-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .login-bento .pass-display {
+      width: 100%;
+      max-width: 320px;
+      background: var(--azul-claro);
+      border-color: #B9CCF0;
+    }
+
+    .login-bento .keypad {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .login-bento .key-btn {
+      box-shadow: 0 3px 0 #CBD5E1;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .login-bento .key-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #CBD5E1;
+    }
+
+    .enter-wrap {
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .enter-wrap .btn.dorado {
+      width: 100%;
+      padding: 14px 24px;
+      box-shadow: 0 10px 22px rgba(184, 142, 30, 0.28);
+    }
+
+    .login-card {
+      max-width: 640px;
+      margin: 44px auto;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 6px solid var(--azul-real);
+      border-radius: 22px;
+      padding: 38px 42px;
+      box-shadow: var(--sombra);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--azul-real);
+      background: var(--azul-claro);
+      border: 1px solid var(--borde);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    .login-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .login-header img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--dorado);
+      background: var(--azul-claro);
+    }
+
+    .login-header h1 { font-size: 28px; color: var(--azul-oscuro); }
+
+    .step-box {
+      background: #F9FBFF;
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .step-meta {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--azul-real);
+      margin-bottom: 6px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--azul-oscuro);
+      margin-bottom: 14px;
+    }
+
+    .input-row { display: flex; gap: 10px; }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 13px 16px;
+      border: 1.5px solid #C8D6F0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--azul-real); }
+
+    .btn {
+      background: var(--azul-real);
+      color: var(--blanco);
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--azul-oscuro); }
+    .btn.dorado {
+      background: linear-gradient(135deg, var(--dorado), #B88E1E);
+      color: var(--azul-oscuro);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 13.5px;
+      min-height: 20px;
+      color: #B91C1C;
+      font-weight: 500;
+    }
+
+    .slots-wrap { margin-top: 22px; text-align: center; }
+    .slots-wrap p {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .slots { display: flex; justify-content: center; gap: 10px; }
+
+    .slot {
+      width: 48px;
+      height: 58px;
+      border-radius: 12px;
+      border: 1.5px dashed #94A3B8;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      background: #F8FAFC;
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--dorado);
+      background: var(--dorado-claro);
+    }
+
+    .keypad-section {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--borde);
+    }
+
+    .pass-display {
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 0.45em;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      background: #F8FAFC;
+      border: 1.5px solid var(--borde);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto 14px;
+    }
+
+    .key-btn {
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1.5px solid var(--borde);
+      background: var(--blanco);
+      color: var(--azul-oscuro);
+      cursor: pointer;
+    }
+
+    .key-btn:hover { background: var(--azul-claro); border-color: var(--azul-real); }
+
+    /* ---------- BIENVENIDA INTERMEDIA ---------- */
+
+        .welcome-photo-frame {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+      padding: 4px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+      box-shadow: 0 10px 24px rgba(17, 34, 87, 0.16);
+      overflow: hidden;
+    }
+
+    .welcome-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: var(--azul-claro);
+    }
+
+    .welcome-card {
+      max-width: 580px;
+      margin: 90px auto;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-top: 6px solid var(--dorado);
+      border-radius: 24px;
+      padding: 46px 40px;
+      text-align: center;
+      box-shadow: var(--sombra);
+    }
+
+    .welcome-card h1 { font-size: 36px; color: var(--azul-oscuro); margin-bottom: 14px; }
+    .welcome-card p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 26px; }
+
+    /* ---------- CALENDARIO 4 x 3 ---------- */
+    .topbar {
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul-real));
+      color: var(--blanco);
+      border-radius: 24px;
+      padding: 26px 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--sombra);
+      margin-bottom: 24px;
+    }
+
+    .topbar .badge {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--dorado-claro);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .topbar h1 { font-size: 34px; }
+
+    .progress-pill {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .grid-4x3 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .tile {
+      min-height: 175px;
+      background: var(--blanco);
+      border: 1.5px solid var(--borde);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(17, 34, 87, 0.06);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .tile:hover:not(.locked) { transform: translateY(-4px); border-color: var(--dorado); }
+    .tile.bonus { background: linear-gradient(160deg, #FFFDF7, #F9F2DC); border-color: rgba(212, 175, 55, 0.55); }
+    .tile.opened { border-color: #16A34A; background: linear-gradient(160deg, #FFFFFF, #F0FDF4); }
+    .tile.locked { opacity: 0.72; cursor: not-allowed; background: #F1F5F9; }
+
+    .tile-top { display: flex; justify-content: space-between; align-items: center; }
+    .tile-num { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; color: var(--azul-real); }
+
+    .tile-bonus-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--dorado-claro);
+      color: #7A5800;
+    }
+
+    .tile-footer { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+
+    /* ---------- MODAL ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 22, 56, 0.62);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 50;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--blanco);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border-top: 6px solid var(--dorado);
+    }
+
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h2 { font-size: 26px; color: var(--azul-oscuro); }
+
+    .close-btn {
+      width: 38px; height: 38px; border: none; background: var(--azul-claro);
+      border-radius: 50%; cursor: pointer; display: grid; place-items: center;
+    }
+    .close-btn img { width: 18px; height: 18px; }
+
+    .instruction-text {
+      font-size: 14.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .msg-box {
+      background: #F8FAFF;
+      border-left: 4px solid var(--dorado);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--azul-oscuro);
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- RASCA ---------- */
+    .scratch-wrap {
+      position: relative; width: 100%; height: 170px; border-radius: 16px;
+      overflow: hidden; border: 2px solid var(--dorado);
+    }
+
+    .scratch-under {
+      position: absolute; inset: 0; padding: 20px; display: flex;
+      align-items: center; justify-content: center; text-align: center;
+      background: #FFFDF6; font-size: 15px; line-height: 1.6;
+      color: var(--azul-oscuro); font-weight: 500;
+    }
+
+    canvas.scratch-canvas { position: relative; z-index: 2; width: 100%; height: 100%; cursor: grab; }
+
+    /* ---------- DESLIZADOR MODERNO ---------- */
+    .modern-slider-wrap {
+      background: #F1F5F9;
+      border: 1.5px solid var(--borde);
+      border-radius: 999px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: inset 0 2px 6px rgba(17, 34, 87, 0.08);
+    }
+
+    .modern-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--dorado) 0%, #E2E8F0 0%);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .modern-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul-real), var(--azul-oscuro));
+      border: 3px solid var(--dorado-claro);
+      box-shadow: 0 4px 12px rgba(17, 34, 87, 0.35);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    .modern-slider::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.08); }
+
+    .modern-slider::-moz-range-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--azul-real), var(--azul-oscuro));
+      border: 3px solid var(--dorado-claro);
+      box-shadow: 0 4px 12px rgba(17, 34, 87, 0.35);
+      cursor: grab;
+    }
+
+    .slider-pct {
+      min-width: 48px;
+      text-align: right;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--azul-real);
+    }
+
+    /* ---------- OTROS ---------- */
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+    .quiz-opt {
+      text-align: left; padding: 12px 16px; border-radius: 12px;
+      border: 1.5px solid var(--borde); background: var(--blanco);
+      font-family: inherit; font-size: 14px; cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--azul-real); background: var(--azul-claro); }
+
+    .list-box {
+      background: #FFFDF7; border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 14px; padding: 16px 20px; margin-top: 14px;
+    }
+    .list-box li { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0 20px; }
+    .gallery-grid img {
+      width: 100%; height: 140px; object-fit: cover;
+      border-radius: 12px; border: 1.5px solid var(--borde); background: var(--azul-claro);
+    }
+
+    .letter-card {
+      background: #FFFDF7; border: 1.5px solid var(--dorado); border-radius: 16px;
+      padding: 24px; margin-top: 14px; white-space: pre-line; line-height: 1.75;
+      font-size: 14.5px; color: var(--azul-oscuro);
+    }
+    .list-heading {
+      margin-top: 16px;
+      margin-bottom: -6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--azul-oscuro);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+       <!-- 1. LOGIN (ESTRUCTURA EN 2 COLUMNAS) -->
+    <section id="loginView" class="login-card login-bento">
+      <div class="login-sidebar">
+        <div class="avatar-ring">
+          <img src="images/JUNTOS 2.png" alt="Usuario" />
+        </div>
+        <span class="welcome-kicker">BIENVENIDO</span>
+        <h1>Amorcito</h1>
+        <div class="steps-dots" id="stepsDots" aria-hidden="true"></div>
+      </div>
+
+      <div class="login-main">
+        <div class="step-box">
+          <div class="step-meta" id="quizMeta">Pregunta 1 de 6</div>
+          <div class="question-text" id="quizQuestion"></div>
+          <div class="input-row">
+            <input type="text" id="quizInput" placeholder="Escribe tu respuesta..." autocomplete="off" />
+            <button class="btn" id="quizBtn">Validar</button>
+          </div>
+          <div class="feedback" id="quizFeedback"></div>
+        </div>
+
+        <div class="slots-wrap">
+          <p>Dígitos desbloqueados</p>
+          <div class="slots" id="slotsRow"></div>
+        </div>
+
+        <div class="keypad-section">
+          <div class="pass-display" id="passDisplay">••••••</div>
+          <div class="keypad" id="keypad"></div>
+          <div class="enter-wrap">
+            <button class="btn dorado" id="enterBtn">Entrar</button>
+          </div>
+          <div class="feedback" id="finalFeedback" style="text-align:center;"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 2. BIENVENIDA -->
+    <section id="welcomeView" class="welcome-card hidden">
+      <div class="welcome-photo-frame">
+        <img src="images/JUNTOS 3.png" alt="Nosotros juntos" />
+      </div>
+      <h1>Bienvenido, enamorado mio</h1>
+      <p>Ahora si, tu propio calendario. Como bien sabes, esto es algo que te estuve haciendo durante un par de dias por que no me podia dedicar por completo a ello, sin embargo, si es algo que disfute hacer, la verdad. No le pude meter tanta producción como me hubiera gustado evidentemente, pero aqui tienes mi amor. Cada casilla tiene una pequeña sorpresa, algunas ya las sabes, pero otras no. Abre una por una en orden y disfruta de tus sorpresas. Te amo</p>
+      <button class="btn" id="goCalendarBtn">Ver calendario</button>
+    </section>
+
+
+    <!-- 3. CALENDARIO 4 x 3 -->
+    <section id="calendarView" class="hidden">
+      <header class="topbar">
+        <div>
+          <span class="badge">Edición especial</span>
+          <h1>Calendario de Adviento</h1>
+        </div>
+        <div class="progress-pill" id="progressPill">0 de 12 casillas abiertas</div>
+      </header>
+
+      <main class="grid-4x3" id="grid4x3"></main>
+    </section>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="close-btn" id="closeModalBtn" aria-label="Cerrar">
+          <img src="images/cerrar.png" alt="Cerrar" />
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- LOGIN ----------
+    const FINAL_PASSWORD = "071026";
+    const quizSteps = [
+      { q: "¿A dónde viajamos por primera vez?", digit: "1", keywords: ["monterrey", "mty"] },
+      { q: "¿Cuál fue la primera canción que me dedicaste?", digit: "6", keywords: ["aquel nap", "amar de nuevo"] },
+      { q: "¿Qué película fuimos a ver al cine por primera vez?", digit: "0", keywords: ["spiderman", "spider man", "spider-man"] },
+      { q: "¿Primera actividad en la que participamos juntos?", digit: "7", keywords: ["salsa"] },
+      { q: "¿Qué viaje tenemos planeado próximamente?", digit: "2", keywords: ["riviera maya", "riviera"] },
+      { q: "¿Cuándo me diste mis primeras flores?", digit: "0", keywords: ["14 de octubre", "14 octubre", "14 oct", "14/10", "14-10", "14 de oct"] }
+    ];
+
+    const normalize = (s) =>
+      s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+
+    let quizIndex = 0;
+    const unlockedDigits = Array(6).fill(null);
+    let enteredPass = "";
+
+    const quizMeta = document.getElementById("quizMeta");
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizInput = document.getElementById("quizInput");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const slotsRow = document.getElementById("slotsRow");
+    const passDisplay = document.getElementById("passDisplay");
+
+    function renderSlots() {
+
+        const stepsDots = document.getElementById("stepsDots");
+    if (stepsDots) {
+      stepsDots.innerHTML = unlockedDigits
+        .map((d) => `<span class="${d !== null ? "done" : ""}"></span>`)
+        .join("");
+    }
+
+      if (!slotsRow) return;
+      slotsRow.innerHTML = "";
+      unlockedDigits.forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "slot" + (d !== null ? " filled" : "");
+        el.textContent = d !== null ? d : "•";
+        slotsRow.appendChild(el);
+      });
+    }
+
+    function renderQuizStep() {
+      if (!quizMeta || !quizQuestion) return;
+      if (quizIndex >= quizSteps.length) {
+        quizMeta.textContent = "Preguntas completadas";
+        quizQuestion.textContent = "Usa el teclado numérico para ingresar la clave.";
+        if (quizInput) quizInput.disabled = true;
+        const quizBtn = document.getElementById("quizBtn");
+        if (quizBtn) quizBtn.disabled = true;
+        return;
+      }
+      const step = quizSteps[quizIndex];
+      quizMeta.textContent = `Pregunta ${quizIndex + 1} de ${quizSteps.length}`;
+      quizQuestion.textContent = step.q;
+      if (quizInput) {
+        quizInput.value = "";
+        quizInput.focus();
+      }
+    }
+
+    function checkQuizAnswer() {
+      if (!quizInput) return;
+      const val = normalize(quizInput.value);
+      const step = quizSteps[quizIndex];
+      if (!step.keywords.some((k) => val.includes(normalize(k)))) {
+        quizFeedback.textContent = "Intenta de nuevo.";
+        return;
+      }
+      quizFeedback.textContent = "";
+      unlockedDigits[quizIndex] = step.digit;
+      quizIndex++;
+      renderSlots();
+      renderQuizStep();
+    }
+
+    function buildKeypad() {
+      const keypad = document.getElementById("keypad");
+      if (!keypad) return;
+      keypad.innerHTML = "";
+      ["1","2","3","4","5","6","7","8","9","⌫","0","C"].forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "key-btn";
+        b.textContent = k;
+        b.addEventListener("click", () => {
+          if (k === "C") enteredPass = "";
+          else if (k === "⌫") enteredPass = enteredPass.slice(0, -1);
+          else if (enteredPass.length < 6) enteredPass += k;
+          if (passDisplay) passDisplay.textContent = enteredPass.padEnd(6, "•");
+        });
+        keypad.appendChild(b);
+      });
+    }
+
+    // ---------- CONTENIDO DE CASILLAS ----------
+    const COSAS_QUE_ME_GUSTAN = [
+      "Tu sonrisa, es lo mas lindo del mundo.",
+      "Cómo me escuchas sin importar nada.",
+      "Tus manos y cómo me abrazas.",
+      "Tu sentido del humor.",
+      "Las ganas que le echas a todos tus proyectos, es admirable.",
+      "Como me cuidas y me consientes, te preocupas siempre por hacerlo y es algo muy lindo.",
+      "Tus ojitos todos preciosos.",
+      "Cuando juegas futbol, es increible la pasion con la que lo haces.",
+      "Cómo te ves cuando estás concentrado o haciendo cualquier cosa, realmente soy tu fan.",
+      "Que siempre haces que un día normal se sienta especial."
+    ];
+
+    const PLANES_PENDIENTES = [
+      "Ir a conocer una nueva ciudad/pais",
+      "Visitar lugares nuevos en Mérida",
+      "Noche de pelis y snacks",
+      "Pintar o armar algun lego juntos",
+      "Sair a patear algun día y que me enseñes",
+      "Volver a tomar clases de baile",
+      "Ir al cine de nuevo, en plan novios ahora si",
+      "Dios quiera y pronto conseguir nuestra casita",
+      "Tener una caminata en algún parque, hablar y disfrutar el día sin prisas",
+       "Visitar pueblitos en la poderosaaaa"
+    ];
+
+    const FOTOS_FAVORITAS = [
+      "images/foto_uno.jpg",
+      "images/foto_cinco.jpg",
+      "images/foto_veintitres.jpg",
+      "images/foto_quince.jpg",
+      "images/foto_dieciocho.jpg",
+      "images/foto_diecinueve.jpg",
+      "images/foto_dos.png",
+      "images/foto_veinte.jpg",
+      "images/foto_veinticuatro.jpg",
+      "images/foto_treintacinco.jpg",
+      "images/foto_dieciocho.jpg",
+      "images/foto_treintauno.jpg",
+      "images/foto_veintinueve.jpg",
+      "images/foto_veintiocho.jpg",
+      "images/foto_treintaseis.jpg"
+    ];
+
+    const CARTA_UNO_ENERO = `Corazoncito,
+
+Gracias por empezar un nuevo año conmigo. Hoy oficialmente empezamos un nuevo año, y de verdad no sabes cuánto me alegra poder recibir este 2027 sabiendo que lo caminaremos juntos.
+
+Espero que este año Dios y la vida nos tengan preparadas muchas cosas lindas: risas que nos duren días, momentos sencillos que se vuelvan inolvidables, salud, paz y también nuevos retos que nos hagan crecer. No importa qué venga ni qué tan rápido cambie el camino; mientras sigamos eligiendo vernos, cuidarnos y hacernos equipo, yo estoy lista.
+
+Gracias por tu paciencia, por tu forma de estar, por cada detalle que a veces ni notas pero que a mí me llenan el corazón. Este regalo que hoy abres es solo un recordatorio de lo mucho que te admiro y de todas las ganas que tengo de seguir construyendo nuestra historia.
+
+Feliz Año Nuevo, mi niñooooooo. Que este sea un año increíble para los dos.`;
+
+const MOMENTOS_FAVORITOS = `Debo confesar que tengo varios, desde las salidas que tenemos, hasta tener días de no hacer nada y estar tirados, pero si debo elegir mis favoritos, uhm ahi te van.
+
+El primero que te podria decir, es obviamente cuando por fin me pediste ser tu enamorada, lo senti tan lindo, si me hiciste llorar mucho ese día, actualmente se lleva el puesto numero 1, la verdad.
+
+Y si tuviera que elegir un segundo, diria que fue cuando terminamos de salsa, abriste la puerta y ahí estaba, el ramo más lindo que jamás me habían dado, porque me lo diste tú, en persona, porque te tomaste el tiempo de comprarlas y llevármelas; verte con ese ramo, viéndome a los ojos, me hizo confirmar que efectivamente había elegido bien y que de verdad quería que te quedaras a mi lado por siempre.`;
+
+
+    const tiles = [
+      { id: 1, fechaTxt: "Se abre el 24 de diciembre", type: "scratch",
+        instruction: "Rasca para revelar el secreto.",
+        revealMsg: "Feliz Navidad, mi amorcito. Este primer día, empezaré con lo más chiquito, pero algo que creo, significa mucho para ambos, puesto que como bien te dije algún día, yo no suelo hacer estas cosas, pero tu te lo mereces todo. Abre el regalo #1" },
+      { id: 2, fechaTxt: "Se abre el 25 de diciembre", type: "slider",
+        instruction: "Desliza hasta el final para descubrir que toca el día de hoy.",
+        revealMsg: "Bueno, lo prometido es deuda, espero disfrutes mucho de tu primer regalo, mi amor. Ya no es tan sorpresa este, sin embargo, se que te hacia mucha ilusión ya poder tenerlos por fin, creo que ya sabes de que hablo, mas que obvio. Abre el regalo #2" },
+      { id: 3, bonus: true, type: "number10",
+        instruction: "Elige un número del 1 al 10 para revelar una pequeña sorpresa." },
+      { id: 4, bonus: false, type: "reveal",
+        instruction: "Presiona para descubrir la sorpresa de hoy.",
+        revealMsg: "Bueno amorcito, recuerdas que hace un tiempo te hice un par de preguntas de dudas que tenia? Realmente estaba pensando en tus regalos desde ese día, evidentemente esa información fue una joyita, entre todo lo que me dijiste, vi que mencionaste algo que te gusta mas que otras cosas. asi que lo trate de conseguir, la verdad es que no se si lo tienes, espero que no, asi queeeeee, aqui esta. Abre el regalo #3" },
+      { id: 5, bonus: false, type: "reveal",
+        instruction: "Presiona para descubir la sorpresa de hoy.",
+        revealMsg: "Llegamos a un nuevo día, hoy si debo confesar, el regalo me da un poco de nervios, por que realmente no se si te vaya a gustar, aqui si debo confesar que hice un poco de trampa por que si trate de preguntarte y averiguar, ya entenderas el por que, asi que bueno. Abre el regalo #4"},
+      { id: 6, bonus: true, type: "scratchNext",
+      instruction: "Rasca para revelar el secreto.",
+      revealMsg: "Aquí tienes la respuesta a una de las muchas preguntas que me has hecho.",
+      nextText: MOMENTOS_FAVORITOS },
+      { id: 7, fechaTxt: "Se abre el 28 de diciembre", type: "slider",
+        instruction: "Desliza hasta el final para descubrir.",
+        revealMsg: "Por fin, lo que tanto habíamos estado queriendo. Aqui si debo confesar, este fue el regalo que mas frustración me dio, pero bueno. Hora de abrir el ragalo #5." },
+      { id: 8, fechaTxt: "Se abre el 29 de diciembre", type: "reveal",
+        instruction: "Toca el botón para revelar el mensaje secreto.",
+        revealMsg: "Este regalo y el anterior, van de la mano, aunque realmente, si hicieron falta muchas, pero quedaran pendientes mi amor, ¡disfrútalo!. Abre el regalo #6" },
+      { id: 9, bonus: true, type: "reveal",
+        instruction: "Presiona el botón para revelar tu sorpresa.",
+        revealMsg: "Una pequeña lista, obvio le faltan muchas cosas, pero son algunas de las muchas que me gustarian.",
+        list: PLANES_PENDIENTES },
+      { id: 10, fechaTxt: "Se abre el 30 de diciembre", type: "openQ",
+        instruction: "Contesta la pregunta para desbloquear tu mensaje.",
+        question: "¿Cuál me habías dicho que era una de tus comidas favoritas?",
+        keywords: ["papadzul"],
+        revealMsg: "En efecto amor mío, hoy te tengo preparado algo todavía más diferente, porque sé que tanto a ti como a mí, es algo que nos encanta, es algo (bastante) diferente a la dinamica que tenia, pero considero que igual sera un momento lindo para ambos." },
+      { id: 11, fechaTxt: "Se abre el 31 de diciembre", type: "slider",
+        instruction: "Desliza hasta el final para descubrir.",
+        revealMsg: "Hoy si te quiero dar algo un poco más significativo, ya sabras de que se trata. Abre por fin, tu ultimo regalo" },
+      { id: 12, bonus: true, type: "gallerySecret" }
+    ];
+
+    const openedSet = new Set();
+
+    function getTileStatus(tile) {
+      if (tile.id > 1 && !openedSet.has(tile.id - 1)) {
+        return { locked: true, text: `Primero abre la casilla ${tile.id - 1}` };
+      }
+      if (openedSet.has(tile.id)) {
+        return { locked: false, text: "Abierta" };
+      }
+      return { locked: false, text: tile.fechaTxt || "Disponible" };
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid4x3");
+      if (!grid) return;
+      grid.innerHTML = "";
+
+      tiles.forEach((tile) => {
+        const st = getTileStatus(tile);
+        const isOpened = openedSet.has(tile.id);
+        const el = document.createElement("article");
+        el.className = `tile ${tile.bonus ? "bonus" : ""} ${isOpened ? "opened" : ""} ${st.locked ? "locked" : ""}`;
+        el.innerHTML = `
+          <div class="tile-top">
+            <span class="tile-num">${tile.id}</span>
+            ${tile.bonus ? `<span class="tile-bonus-label">Bonus</span>` : ""}
+          </div>
+          <div class="tile-footer">${st.text}</div>
+        `;
+        el.addEventListener("click", () => {
+          if (st.locked) return;
+          openModal(tile);
+        });
+        grid.appendChild(el);
+      });
+
+      const pill = document.getElementById("progressPill");
+      if (pill) pill.textContent = `${openedSet.size} de 12 casillas abiertas`;
+    }
+
+    // ---------- MODAL ----------
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    function markOpened(id) {
+      openedSet.add(id);
+      renderGrid();
+    }
+
+    function openModal(tile) {
+      modalTitle.textContent = tile.bonus ? `Bonus ${tile.id}` : `Casilla ${tile.id}`;
+      modalBody.innerHTML = "";
+
+      if (tile.instruction) {
+        const inst = document.createElement("p");
+        inst.className = "instruction-text";
+        inst.textContent = tile.instruction;
+        modalBody.appendChild(inst);
+      }
+
+      if (tile.type === "scratch") {
+        const wrap = document.createElement("div");
+        wrap.className = "scratch-wrap";
+        wrap.innerHTML = `<div class="scratch-under">${tile.revealMsg}</div><canvas class="scratch-canvas" width="560" height="170"></canvas>`;
+        modalBody.appendChild(wrap);
+        initScratch(wrap.querySelector("canvas"), () => markOpened(tile.id));
+      }
+
+      if (tile.type === "scratchNext") {
+  const wrap = document.createElement("div");
+  wrap.className = "scratch-wrap";
+  wrap.innerHTML = `<div class="scratch-under">${tile.revealMsg}</div><canvas class="scratch-canvas" width="560" height="170"></canvas>`;
+
+  const nextBtn = document.createElement("button");
+  nextBtn.className = "btn dorado hidden";
+  nextBtn.style.marginTop = "14px";
+  nextBtn.textContent = "Siguiente";
+
+  const momentsBox = document.createElement("div");
+  momentsBox.className = "msg-box hidden";
+  momentsBox.style.whiteSpace = "pre-line";
+  momentsBox.innerHTML = `<strong>Momentos favoritos</strong>\n\n${tile.nextText}`;
+
+  nextBtn.addEventListener("click", () => {
+    momentsBox.classList.remove("hidden");
+  });
+
+  modalBody.append(wrap, nextBtn, momentsBox);
+  initScratch(wrap.querySelector("canvas"), () => {
+    markOpened(tile.id);
+    nextBtn.classList.remove("hidden");
+  });
+}
+
+
+      if (tile.type === "slider") {
+        const wrap = document.createElement("div");
+        wrap.className = "modern-slider-wrap";
+        const slider = document.createElement("input");
+        slider.type = "range";
+        slider.min = 0;
+        slider.max = 100;
+        slider.value = 0;
+        slider.className = "modern-slider";
+        const pct = document.createElement("span");
+        pct.className = "slider-pct";
+        pct.textContent = "0%";
+        const res = document.createElement("div");
+
+        slider.addEventListener("input", () => {
+          const val = Number(slider.value);
+          pct.textContent = `${val}%`;
+          slider.style.background = `linear-gradient(90deg, #D4AF37 ${val}%, #E2E8F0 ${val}%)`;
+          if (val === 100) {
+            res.innerHTML = `<div class="msg-box">${tile.revealMsg}</div>`;
+            markOpened(tile.id);
+          }
+        });
+
+        wrap.append(slider, pct);
+        modalBody.append(wrap, res);
+      }
+
+            if (tile.type === "number10") {
+        const row = document.createElement("div"); row.className = "input-row";
+        const sel = document.createElement("select");
+        sel.style.cssText = "padding:12px 14px;border-radius:12px;border:1.5px solid #C8D6F0;font-size:14px;";
+        for (let i = 1; i <= 10; i++) {
+          const opt = document.createElement("option"); opt.value = i; opt.textContent = `${i}`; sel.appendChild(opt);
+        }
+        const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Ver";
+
+        const heading = document.createElement("h3");
+        heading.className = "list-heading hidden";
+        heading.textContent = "COSAS QUE ME GUSTAN DE TI";
+
+        const list = document.createElement("ul"); list.className = "list-box hidden";
+        btn.addEventListener("click", () => {
+          heading.classList.remove("hidden");
+          list.classList.remove("hidden");
+          list.innerHTML = COSAS_QUE_ME_GUSTAN.slice(0, Number(sel.value)).map((x) => `<li>${x}</li>`).join("");
+          markOpened(tile.id);
+        });
+        row.append(sel, btn); modalBody.append(row, heading, list);
+      }
+
+            if (tile.type === "reveal") {
+        const btn = document.createElement("button");
+        btn.className = "btn dorado";
+        btn.textContent = "Presiona para revelar";
+        const res = document.createElement("div");
+
+        btn.addEventListener("click", () => {
+          let html = `<div class="msg-box">${tile.revealMsg}</div>`;
+          if (tile.list) {
+            html += `
+              <h3 class="list-heading">PLANES PENDIENTES</h3>
+              <ul class="list-box">${tile.list.map((x) => `<li>${x}</li>`).join("")}</ul>
+            `;
+          }
+          res.innerHTML = html;
+          markOpened(tile.id);
+        });
+
+        modalBody.append(btn, res);
+      }
+
+
+      if (tile.type === "quiz") {
+        const q = document.createElement("p"); q.style.cssText = "font-weight:600;margin-bottom:10px;color:var(--azul-oscuro);"; q.textContent = tile.question;
+        const opts = document.createElement("div"); opts.className = "quiz-options";
+        const res = document.createElement("div");
+        tile.options.forEach((txt, idx) => {
+          const b = document.createElement("button"); b.className = "quiz-opt"; b.textContent = txt;
+          b.addEventListener("click", () => {
+            if (idx === tile.correct) {
+              res.innerHTML = `<div class="msg-box">${tile.revealMsg}</div>`;
+              markOpened(tile.id);
+            } else {
+              res.innerHTML = `<div class="feedback">Intenta otra opción.</div>`;
+            }
+          });
+          opts.appendChild(b);
+        });
+        modalBody.append(q, opts, res);
+      }
+
+      if (tile.type === "hiddenCode") {
+        const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Revelar código";
+        const res = document.createElement("div");
+        btn.addEventListener("click", () => {
+          res.innerHTML = `<div class="msg-box"><strong>Código: ${tile.code}</strong><br>${tile.revealMsg}</div>`;
+          markOpened(tile.id);
+        });
+        modalBody.append(btn, res);
+      }
+
+      if (tile.type === "openQ") {
+        const q = document.createElement("p"); q.style.cssText = "font-weight:600;margin-bottom:10px;color:var(--azul-oscuro);"; q.textContent = tile.question;
+        const row = document.createElement("div"); row.className = "input-row";
+        const inp = document.createElement("input"); inp.type = "text"; inp.placeholder = "Escribe tu respuesta...";
+        const btn = document.createElement("button"); btn.className = "btn"; btn.textContent = "Responder";
+        const res = document.createElement("div");
+        btn.addEventListener("click", () => {
+          const v = normalize(inp.value);
+          if (tile.keywords.some((k) => v.includes(normalize(k)))) {
+            res.innerHTML = `<div class="msg-box">${tile.revealMsg}</div>`;
+            markOpened(tile.id);
+          } else {
+            res.innerHTML = `<div class="feedback">Intenta de nuevo.</div>`;
+          }
+        });
+        row.append(inp, btn); modalBody.append(q, row, res);
+      }
+
+          if (tile.type === "gallerySecret") {
+      const heading = document.createElement("h3");
+      heading.className = "list-heading";
+      heading.textContent = "Algunas de las muchas fotos tuyas que me encantan";
+
+      const grid = document.createElement("div"); grid.className = "gallery-grid";
+      grid.innerHTML = FOTOS_FAVORITAS.map((src, i) => `<img src="${src}" alt="Foto ${i + 1}" />`).join("");
+      const btn = document.createElement("button"); btn.className = "btn dorado"; btn.style.width = "100%"; btn.textContent = "Abrir regalo secreto";
+      const secretArea = document.createElement("div");
+      btn.addEventListener("click", () => {
+        secretArea.innerHTML = `
+          <div class="msg-box">Feliz año nuevo, mi amor</div>
+          <div class="letter-card">${CARTA_UNO_ENERO}</div>
+        `;
+        markOpened(tile.id);
+      });
+      modalBody.append(heading, grid, btn, secretArea);
+    }
+    
+      modalBackdrop.classList.remove("hidden");
+    }
+
+    function initScratch(canvas, onDone) {
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#D4AF37";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#112257";
+      ctx.font = "600 18px Montserrat";
+      ctx.textAlign = "center";
+      ctx.fillText("Rasca aquí", canvas.width / 2, canvas.height / 2 + 6);
+
+      let drawing = false, done = false;
+      ctx.globalCompositeOperation = "destination-out";
+
+      const draw = (e) => {
+        if (!drawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill();
+        if (!done) { done = true; onDone(); }
+      };
+
+      canvas.addEventListener("mousedown", () => (drawing = true));
+      window.addEventListener("mouseup", () => (drawing = false));
+      canvas.addEventListener("mousemove", draw);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        renderSlots();
+        renderQuizStep();
+        buildKeypad();
+
+        document.getElementById("quizBtn")?.addEventListener("click", checkQuizAnswer);
+        quizInput?.addEventListener("keydown", (e) => e.key === "Enter" && checkQuizAnswer());
+
+        document.getElementById("enterBtn")?.addEventListener("click", () => {
+          if (enteredPass !== FINAL_PASSWORD) {
+            document.getElementById("finalFeedback").textContent = "Clave incorrecta.";
+            return;
+          }
+          document.getElementById("loginView").classList.add("hidden");
+          document.getElementById("welcomeView").classList.remove("hidden");
+        });
+
+        document.getElementById("goCalendarBtn")?.addEventListener("click", () => {
+          document.getElementById("welcomeView").classList.add("hidden");
+          document.getElementById("calendarView").classList.remove("hidden");
+          renderGrid();
+        });
+
+        document.getElementById("closeModalBtn")?.addEventListener("click", () => modalBackdrop.classList.add("hidden"));
+        modalBackdrop?.addEventListener("click", (e) => { if (e.target === modalBackdrop) modalBackdrop.classList.add("hidden"); });
+      } catch (err) {
+        console.error("Error al inicializar:", err);
+      }
+    });
+  </script>
+</body>
+</html>
